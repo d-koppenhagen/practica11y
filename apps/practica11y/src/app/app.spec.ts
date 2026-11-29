@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { vi } from 'vitest';
+import { AnalyticsProvider, provideAnalytics } from '@practica11y/analytics';
 import { App } from './app';
 
 describe('App', () => {
@@ -23,7 +24,16 @@ describe('App', () => {
 
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter([]), provideHttpClient()],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideAnalytics({ trackedHostname: 'practica11y.dev' }, [
+          {
+            provide: AnalyticsProvider,
+            useValue: { trackPageView: vi.fn(), trackEvent: vi.fn() },
+          },
+        ]),
+      ],
     }).compileComponents();
   });
 

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Analytics } from '@practica11y/analytics';
 import { ThemeService } from '@practica11y/util';
 
 @Component({
@@ -7,7 +8,7 @@ import { ThemeService } from '@practica11y/util';
     <button
       type="button"
       class="theme-toggle"
-      (click)="themeService.toggle()"
+      (click)="toggle()"
       [attr.aria-label]="
         themeService.theme() === 'dark'
           ? 'Switch to light mode'
@@ -87,4 +88,10 @@ import { ThemeService } from '@practica11y/util';
 })
 export class ThemeToggle {
   protected readonly themeService = inject(ThemeService);
+  private readonly analytics = inject(Analytics);
+
+  protected toggle(): void {
+    this.themeService.toggle();
+    this.analytics.trackEvent(`theme-toggled/${this.themeService.theme()}`);
+  }
 }

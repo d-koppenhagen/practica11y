@@ -1,0 +1,8 @@
+{
+  "name": "@practica11y/analytics",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "catalog:"
+  },
+  "sideEffects": false
+}

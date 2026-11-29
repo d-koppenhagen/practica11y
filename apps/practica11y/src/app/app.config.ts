@@ -5,6 +5,7 @@ import {
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideCatbeeMonacoEditor } from '@ng-catbee/monaco-editor';
+import { provideAnalytics, withGoatCounter } from '@practica11y/analytics';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -12,6 +13,12 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(appRoutes, withComponentInputBinding()),
     provideHttpClient(),
+    provideAnalytics(
+      { trackedHostname: 'practica11y.dev' },
+      withGoatCounter({
+        endpoint: 'https://practica11y.goatcounter.com/count',
+      }),
+    ),
     provideCatbeeMonacoEditor({
       baseUrl: 'assets/monaco-editor',
       defaultOptions: {

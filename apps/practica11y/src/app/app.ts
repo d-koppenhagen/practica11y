@@ -9,6 +9,7 @@ import {
   effect,
   untracked,
 } from '@angular/core';
+import { Analytics } from '@practica11y/analytics';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { A11yModule } from '@angular/cdk/a11y';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
@@ -50,6 +51,7 @@ export class App {
   protected readonly authStore = inject(AuthStore);
   private readonly syncStore = inject(SyncStore);
   private readonly dialog = inject(Dialog);
+  private readonly analytics = inject(Analytics);
 
   private deviceFlowDialogRef: DialogRef<'cancel' | undefined> | null = null;
 
@@ -165,6 +167,7 @@ export class App {
         this.isFullWidth.set(url.startsWith('/challenges/'));
         this.isPlayground.set(url === '/challenges/playground');
         this.menuOpen.set(false);
+        this.analytics.trackPageView(url);
 
         // Extract challenge ID from URL
         const match = url.match(/^\/challenges\/([^/?#]+)/);

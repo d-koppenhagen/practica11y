@@ -79,6 +79,7 @@ graph LR
     subgraph libs/shared
         SU[ui]
         SUT[util]
+        SAN[analytics]
         ST[types]
     end
 
@@ -130,6 +131,7 @@ graph LR
 |                       | `focus`                  | `scope:accessibility` | Focus analysis (traps, hidden focusable, focus order)                                                                                                                                                    |
 | `libs/shared/`        | `types`                  | `scope:shared`        | Shared TypeScript interfaces and models (accessibility, auth, gamification, persistence, validation, color-contrast, analysis-pipeline)                                                                  |
 |                       | `ui`                     | `scope:shared`        | Reusable UI components (ThemeToggle, UserMenu, DeviceFlowDialog, MarkdownContent, DifficultyBadge, PointsBadge, FreshnessBadge, ChallengeMetaBar, EmptyAction)                                           |
+|                       | `analytics`              | `scope:shared`        | Vendor-neutral, cookieless analytics facade (`Analytics`, `AnalyticsProvider`, `provideAnalytics`, `withGoatCounter`). Vendor is swapped in `app.config.ts` only                                         |
 |                       | `util`                   | `scope:shared`        | Application-wide services and utilities (AuthStore, SyncStore, Gamification, ProgressStore, LayoutStore, PreferenceSimulationStore, ThemeService, ErrorService, Seo, renderMarkdown, buildSimulationCss) |
 |                       | `cross-tab`              | `scope:shared`        | _(Scaffolded, not yet implemented)_                                                                                                                                                                      |
 
@@ -266,3 +268,7 @@ The app uses lazy-loaded route-level components:
 - **Custom domain**: `practica11y.dev` (CNAME in repo)
 - **CI pipeline**: `ci.yml` → `checks.yml` (lint, test, build, e2e in parallel) → deploy
 - **Worker**: `deploy-worker.yml` deploys the CORS proxy on push to `workers/github-auth-proxy/`
+
+## Analytics
+
+Page views are reported to GoatCounter (cookieless, open source, no personal data) through the `@practica11y/analytics` library. `App` calls `Analytics.trackPageView()` on every `NavigationEnd`. The facade only tracks on `practica11y.dev` and skips Do Not Track / Global Privacy Control users. The vendor sits behind the `AnalyticsProvider` contract, so switching vendors means adding a provider and replacing `withGoatCounter(...)` in `app.config.ts`. Custom events (challenge completed, solution checked or revealed, level-up and more, listed in the lib README) are sent via `Analytics.trackEvent()`. The privacy page (`/privacy`) and footer notice must be updated together with any vendor change.

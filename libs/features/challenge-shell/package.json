@@ -7,6 +7,7 @@
     "@angular/router": "catalog:",
     "@ng-catbee/monaco-editor": "*",
     "rxjs": "catalog:",
+    "@practica11y/analytics": "workspace:*",
     "@practica11y/axe": "workspace:*",
     "@practica11y/loader": "workspace:*",
     "@practica11y/models": "workspace:*",
