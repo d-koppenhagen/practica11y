@@ -9,6 +9,7 @@ import {
   AnalysisPipelineResult,
   AxeViolation,
 } from '@practica11y/types';
+import { Analytics } from '@practica11y/analytics';
 import { Gamification, ProgressStore, SyncStore } from '@practica11y/util';
 import {
   ChallengeValidator,
@@ -73,6 +74,7 @@ export class AnalysisPipeline {
   private readonly gamification = inject(Gamification);
   private readonly progressStore = inject(ProgressStore);
   private readonly syncStore = inject(SyncStore);
+  private readonly analytics = inject(Analytics);
 
   private readonly codeChange = signal<CodeChange>({
     htmlContent: '',
@@ -416,9 +418,16 @@ export class AnalysisPipeline {
     // Skip XP award if the challenge was peeked (solution revealed)
     const isPeeked = progress.peekedChallenges.includes(challenge.id);
 
+    this.analytics.trackEvent(`challenge-completed/${challenge.id}`);
+
     if (!isPeeked) {
       // Award XP only for non-peeked challenges
+      const previousLevel = this.gamification.currentLevel();
       this.gamification.addXP(challenge.points);
+      const newLevel = this.gamification.currentLevel();
+      if (newLevel !== previousLevel) {
+        this.analytics.trackEvent(`level-up/${newLevel}`);
+      }
     }
 
     // Mark challenge as completed and persist updated XP
@@ -430,10 +439,13 @@ export class AnalysisPipeline {
 
     // Check for achievements
     const updatedProgress = await this.progressStore.loadProgress();
-    this.gamification.checkAchievements({
+    const achievement = this.gamification.checkAchievements({
       type: 'challenge_completed',
       payload: { completedCount: updatedProgress.completedChallenges.length },
     });
+    if (achievement) {
+      this.analytics.trackEvent(`achievement-unlocked/${achievement.id}`);
+    }
 
     // Sync progress to remote after challenge completion (Req 4.3)
     this.syncStore.sync();

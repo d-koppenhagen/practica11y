@@ -1,0 +1,63 @@
+.legal-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .legal-page {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+.legal-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--p11y-text);
+  margin-bottom: 2rem;
+}
+
+.legal-section {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--p11y-border);
+  border-radius: var(--p11y-radius);
+  background-color: var(--p11y-bg-surface);
+}
+
+.legal-section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--p11y-text);
+  margin-bottom: 0.75rem;
+}
+
+.legal-text,
+.legal-list {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--p11y-text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.legal-list {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal-text:last-child,
+.legal-list:last-child {
+  margin-bottom: 0;
+}
+
+.legal-text a {
+  color: var(--p11y-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-text a:focus-visible {
+  outline: 2px solid var(--p11y-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

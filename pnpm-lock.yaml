@@ -542,6 +542,9 @@ importers:
       '@practica11y/accessibility-tree':
         specifier: workspace:*
         version: link:../accessibility-tree
+      '@practica11y/analytics':
+        specifier: workspace:*
+        version: link:../../shared/analytics
       '@practica11y/axe':
         specifier: workspace:*
         version: link:../../accessibility/axe
@@ -618,6 +621,12 @@ importers:
         specifier: workspace:*
         version: link:../../shared/util
 
+  libs/shared/analytics:
+    dependencies:
+      '@angular/core':
+        specifier: 'catalog:'
+        version: 22.2.5(@angular/compiler@22.2.5)(rxjs@7.8.2)
+
   libs/shared/types:
     dependencies:
       '@angular/core':
@@ -638,6 +647,9 @@ importers:
       '@angular/core':
         specifier: 'catalog:'
         version: 22.2.5(@angular/compiler@22.2.5)(rxjs@7.8.2)
+      '@practica11y/analytics':
+        specifier: workspace:*
+        version: link:../analytics
       '@practica11y/util':
         specifier: workspace:*
         version: link:../util

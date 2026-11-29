@@ -24,4 +24,16 @@ export const appRoutes: Route[] = [
     loadComponent: () =>
       import('./about-page/about-page').then((m) => m.AboutPage),
   },
+  {
+    path: 'privacy',
+    loadComponent: () =>
+      import('./privacy-page/privacy-page').then((m) => m.PrivacyPage),
+  },
+  {
+    path: 'legal-notice',
+    loadComponent: () =>
+      import('./legal-notice-page/legal-notice-page').then(
+        (m) => m.LegalNoticePage,
+      ),
+  },
 ];

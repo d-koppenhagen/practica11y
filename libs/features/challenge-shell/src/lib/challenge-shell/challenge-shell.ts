@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Dialog } from '@angular/cdk/dialog';
+import { Analytics } from '@practica11y/analytics';
 import { Challenge } from '@practica11y/models';
 import {
   CatbeeMonacoEditor,
@@ -88,6 +89,7 @@ export class ChallengeShell {
   private readonly themeService = inject(ThemeService);
   private readonly dialog = inject(Dialog);
   private readonly gamification = inject(Gamification);
+  private readonly analytics = inject(Analytics);
   private readonly challengeLoader = inject(ChallengeLoader);
 
   /** Timestamp of the analysis result for which the success dialog was shown. */
@@ -427,6 +429,7 @@ export class ChallengeShell {
         this.cssContent(),
       );
       this.solutionAnnouncement.set('Solution revealed');
+      this.analytics.trackEvent(`solution-revealed/${challenge.id}`);
       // No syncEditorValues() call here — the auto-open effect will
       // immediately switch to diff view, so regular editors are about
       // to be destroyed and diff editors will initialize from signals.
@@ -444,6 +447,7 @@ export class ChallengeShell {
 
   protected resetToStarter(): void {
     const challenge = this.challenge();
+    this.analytics.trackEvent(`reset-to-starter/${challenge.id}`);
     // Deactivate diff view first — normal editors will re-create with
     // correct values from signal bindings once Angular re-renders the @if.
     const wasDiffView = this.diffViewActive();
@@ -657,6 +661,7 @@ export class ChallengeShell {
   }
 
   protected checkSolution(): void {
+    this.analytics.trackEvent(`solution-checked/${this.challenge().id}`);
     this.feedbackVisible.set(true);
     const doc = this.getSandboxDocument();
     if (doc) {

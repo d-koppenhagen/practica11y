@@ -19,6 +19,7 @@ describe('AnalysisPipeline', () => {
   let mockGamification: {
     addXP: ReturnType<typeof vi.fn>;
     currentXP: ReturnType<typeof vi.fn>;
+    currentLevel: ReturnType<typeof vi.fn>;
     checkAchievements: ReturnType<typeof vi.fn>;
   };
   let mockProgressStore: {
@@ -85,6 +86,7 @@ describe('AnalysisPipeline', () => {
     mockGamification = {
       addXP: vi.fn(),
       currentXP: vi.fn().mockReturnValue(50),
+      currentLevel: vi.fn().mockReturnValue('hatchling'),
       checkAchievements: vi.fn().mockReturnValue(null),
     };
 

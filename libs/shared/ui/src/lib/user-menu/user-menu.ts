@@ -5,6 +5,7 @@ import {
   inject,
 } from '@angular/core';
 import { Menu, MenuItem, MenuTrigger } from '@angular/aria/menu';
+import { Analytics } from '@practica11y/analytics';
 import { AuthStore, SyncStore } from '@practica11y/util';
 
 @Component({
@@ -17,6 +18,7 @@ import { AuthStore, SyncStore } from '@practica11y/util';
 export class UserMenu {
   protected readonly authStore = inject(AuthStore);
   protected readonly syncStore = inject(SyncStore);
+  private readonly analytics = inject(Analytics);
 
   protected readonly syncStateAnnouncement = computed(() => {
     switch (this.syncStore.state()) {
@@ -32,6 +34,7 @@ export class UserMenu {
   });
 
   protected signIn(): void {
+    this.analytics.trackEvent('github-sign-in-started');
     this.authStore.startDeviceFlow();
   }
 
@@ -41,6 +44,7 @@ export class UserMenu {
         this.syncStore.sync();
         break;
       case 'logout':
+        this.analytics.trackEvent('github-sign-out');
         this.authStore.logout();
         break;
     }
